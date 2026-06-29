@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Harmony Studio - Main Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #C85A54;
+            --complementary1: #c89556;
+            --complementary2: #c2c856;
+            --accent1: #d5b1af;
+            --accent2: #9d211b;
+            --neutral1: #4f11f1;
+            --neutral2: #ded4d3;
+            --neutral3: #c2a5a3;
+            --light-bg: #f9f7f6;
+            --dark-text: #333333;
+            --medium-text: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ee 100%);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--dark-text);
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--medium-text);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Teleport Buttons Section - NOW AT THE TOP */
+        .teleport-section {
+            text-align: center;
+            padding: 40px 0;
+            margin: 0 0 50px 0;
+            border-radius: 15px;
+        }
+
+        .teleport-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+        }
+
+        .teleport-subtitle {
+            font-size: 1.2rem;
+            color: var(--medium-text);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .teleport-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .teleport-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .teleport-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--complementary1) 100%);
+            color: white;
+            border: none;
+            padding: 30px 20px;
+            font-size: 1.3rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            box-shadow: 0 8px 20px rgba(200, 90, 84, 0.15);
+            text-decoration: none; /* Изменено для ссылок */
+        }
+
+        .teleport-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(200, 90, 84, 0.25);
+        }
+
+        .teleport-btn i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .teleport-btn:nth-child(2) {
+            background: linear-gradient(135deg, var(--complementary1) 0%, var(--complementary2) 100%);
+            box-shadow: 0 8px 20px rgba(200, 149, 86, 0.15);
+        }
+
+        .teleport-btn:nth-child(2):hover {
+            box-shadow: 0 15px 30px rgba(200, 149, 86, 0.25);
+        }
+
+        .teleport-btn:nth-child(3) {
+            background: linear-gradient(135deg, var(--complementary2) 0%, var(--neutral1) 100%);
+            box-shadow: 0 8px 20px rgba(194, 200, 86, 0.15);
+        }
+
+        .teleport-btn:nth-child(3):hover {
+            box-shadow: 0 15px 30px rgba(194, 200, 86, 0.25);
+        }
+
+        .main-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            color: var(--medium-text);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-item {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-item h3 {
+            color: var(--dark-text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-item h3 i {
+            color: var(--primary);
+        }
+
+        .design-principles {
+            margin-top: 50px;
+        }
+
+        .principle-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .principle-card:hover {
+            transform: translateX(5px);
+        }
+
+        .principle-title {
+            font-weight: 600;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .principle-icon {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--medium-text);
+            border-top: 1px solid #eaeaea;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .teleport-title {
+                font-size: 1.8rem;
+            }
+            
+            .teleport-btn {
+                min-height: 180px;
+                padding: 25px 15px;
+            }
+        }
+
+        /* Animation for teleport buttons */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .teleport-btn:active {
+            animation: pulse 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-palette"></i>HarmonyHome Studio</h1>
+            <p class="tagline">Interior design tool powered by color theory and design principles</p>
+        </header>
+
+        <!-- Teleport Buttons Section -->
+        <div class="teleport-section">
+            <h2 class="teleport-title">Explore Design Tools and Start Planning</h2>
+            <p class="teleport-subtitle">Click any button below to teleport to our specialized design tools</p>
+            
+            <div class="teleport-buttons">
+                <a href="palette.html" class="teleport-btn" id="paletteTeleport">
+                    <i class="fas fa-swatchbook"></i>
+                    <span>Color Palette Generator</span>
+                </a>
+                
+                <a href="balancequiz.html" class="teleport-btn" id="roomTeleport">
+                    <i class="fas fa-couch"></i>
+                    <span>Room Balance Quiz</span>
+                </a>
+                
+                <a href="moodboards.html" class="teleport-btn" id="guideTeleport">
+                    <i class="fas fa-book-open"></i>
+                    <span>Create Your Moodboard</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> About This Site</h2>
+            
+            <p class="about-text">
+                Welcome to <strong>HarmonyHome Studio</strong>, an interior design tool that helps you create beautiful, harmonious living spaces using professional color theory principles.
+            </p>
+            
+            <p class="about-text">
+                Unlike traditional color pickers, our tool generates complete palettes based on established interior design principles like the <strong>60-30-10 rule</strong>, complementary color schemes, and visual hierarchy.
+            </p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <h3><i class="fas fa-calculator"></i> Smart Algorithms</h3>
+                    <p>Our color algorithm uses color theory to generate harmonious palettes that work together seamlessly in any space.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <h3><i class="fas fa-graduation-cap"></i> Design Education</h3>
+                    <p>Learn key design principles that explain why certain color combinations work better than others in interior spaces.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h3><i class="fas fa-eye"></i> Visual Preview</h3>
+                    <p>Collect all ideas in the one space and save them for the future use.</p>
+                </div>
+            </div>
+            <p class="about-text" style="margin-top: 40px;">
+                <strong>Our Mission:</strong> To make professional interior design principles accessible to everyone, regardless of experience level or budget. We believe that everyone deserves to live in beautiful, thoughtfully designed spaces that reflect their personality and enhance their wellbeing.
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>HarmonyHouse Studio | Design your perfect living space</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">All questions and feedback please send on this email: 13eseniyan@sis.gl</p>
+        </div>
+    </div>
+
+    <script>
+        // Простая анимация для кнопок
+        const teleportButtons = document.querySelectorAll('.teleport-btn');
+        
+        teleportButtons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('i');
+                icon.style.transform = 'translateY(-5px)';
+                icon.style.transition = 'transform 0.3s';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('i');
+                icon.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Инициализация страницы
+        window.addEventListener('load', () => {
+            console.log('Color Harmony Studio Main Page loaded');
+            console.log('Use the teleport buttons to navigate to different tools');
+        });
+    </script>
+</body>
+</html>

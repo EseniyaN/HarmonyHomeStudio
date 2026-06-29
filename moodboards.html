@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Board Maker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #C85A54;
+      --complementary1: #c89556;
+      --complementary2: #c2c856;
+      --accent1: #d5b1af;
+      --accent2: #9d211b;
+      --neutral1: #4f11f1;
+      --neutral2: #ded4d3;
+      --neutral3: #c2a5a3;
+      --light-bg: #f9f7f6;
+      --dark-text: #333333;
+      --medium-text: #666666;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 0;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f0ee 100%);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      border: 1px solid #e0dcd9;
+    }
+
+    h1 {
+      color: var(--dark-text);
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--medium-text);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .app-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .controls-container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--dark-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--primary);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background-color: var(--accent2);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(200, 90, 84, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    #img-upload-btn {
+      background: linear-gradient(135deg, var(--primary), var(--complementary1));
+    }
+
+    #add-text {
+      background: linear-gradient(135deg, var(--complementary1), var(--complementary2));
+    }
+
+    #add-color {
+      background: linear-gradient(135deg, var(--complementary2), var(--neutral1));
+    }
+
+    .save-board-btn {
+      background: linear-gradient(135deg, var(--accent2), var(--primary));
+      margin-top: 20px;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .save-board-btn:hover {
+      background: linear-gradient(135deg, #8a1914, var(--primary));
+    }
+
+    .color-picker-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .color-code-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      border-left: 5px solid var(--complementary1);
+    }
+
+    .color-picker-label {
+      font-weight: 600;
+      color: var(--dark-text);
+      font-size: 1rem;
+    }
+
+    #color-picker {
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 8px;
+      padding: 0;
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    #color-code-input {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    #color-code-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200, 90, 84, 0.1);
+    }
+
+    .board-container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    #board {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      min-height: 500px;
+      background: white;
+      border: 2px solid #e0dcd9;
+      overflow: hidden;
+      border-radius: 10px;
+      background-image: 
+        radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .save-board-container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .item {
+      position: absolute;
+      cursor: move;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      transition: all 0.3s;
+      background: white;
+      overflow: visible;
+    }
+
+    .item:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      transform: scale(1.02);
+    }
+
+    .item.selected {
+      box-shadow: 0 0 0 3px var(--primary), 0 8px 20px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .item img {
+      display: block;
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .text-box {
+      min-width: 120px;
+      min-height: 50px;
+      padding: 15px;
+      background: white;
+      border: 2px solid #e0dcd9;
+      font-size: 1rem;
+      outline: none;
+      border-radius: 8px;
+      resize: both;
+      overflow: auto;
+      font-family: inherit;
+      color: var(--dark-text);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .text-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200, 90, 84, 0.1);
+    }
+
+    .text-box:empty:before {
+      content: attr(data-placeholder);
+      color: #999;
+      font-style: italic;
+    }
+
+    .color-swatch {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background: var(--accent2);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.8);
+    }
+
+    .item:hover .remove-btn {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .remove-btn:hover {
+      transform: scale(1.1) !important;
+      background: #ff3742;
+    }
+
+    .instructions {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      border-left: 5px solid var(--primary);
+    }
+
+    .instructions h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .instructions p {
+      margin: 10px 0;
+      color: var(--medium-text);
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .instructions i {
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--medium-text);
+      border-top: 1px solid #eaeaea;
+      margin-top: 40px;
+    }
+
+    /* Добавленные стили для кнопки возврата */
+    .home-btn-container {
+      text-align: center;
+      margin: 30px 0 20px;
+    }
+
+    .home-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .home-btn:hover {
+      background-color: var(--accent2);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(200, 90, 84, 0.3);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--dark-text);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      #board {
+        height: 60vh;
+        min-height: 400px;
+      }
+      
+      .btn {
+        padding: 12px 15px;
+      }
+      
+      .color-code-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      #color-code-input {
+        width: 100%;
+      }
+      
+      .save-board-btn {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-palette"></i> Mood Board Maker</h1>
+      <p class="tagline">Create your visual inspiration board with images, text, and colors</p>
+    </header>
+
+    <div class="instructions">
+      <h3><i class="fas fa-graduation-cap"></i> How to Create Your Mood Board</h3>
+      <p><i class="fas fa-upload"></i> Click "Add Image" to upload pictures from your device</p>
+      <p><i class="fas fa-font"></i> Click "Add Text" to insert and customize text boxes</p>
+      <p><i class="fas fa-fill-drip"></i> Pick a color and click "Add Color Swatch" to add color samples</p>
+      <p><i class="fas fa-tint"></i> Type a color code (hex, RGB, or color name) and press Enter to add it</p>
+      <p><i class="fas fa-arrows-alt"></i> Drag items around the board to arrange them</p>
+      <p><i class="fas fa-times"></i> Click the × button on any item to remove it</p>
+      <p><i class="fas fa-download"></i> Click "Save Mood Board" to download your creation as an image</p>
+    </div>
+
+    <div class="app-container">
+      <div class="controls-container">
+        <h2 class="section-title"><i class="fas fa-sliders-h"></i> Mood Board Controls</h2>
+        
+        <div class="controls-grid">
+          <label>
+            <input type="file" id="img-upload" accept="image/*" multiple style="display:none;">
+            <button class="btn" id="img-upload-btn">
+              <i class="fas fa-image"></i> Add Image
+            </button>
+          </label>
+          
+          <button class="btn" id="add-text">
+            <i class="fas fa-font"></i> Add Text
+          </button>
+          
+          <button class="btn" id="add-color">
+            <i class="fas fa-fill-drip"></i> Add Color
+          </button>
+        </div>
+        
+        <div class="color-picker-container">
+          <span class="color-picker-label">Pick Color:</span>
+          <input type="color" id="color-picker" value="#4a6cf7">
+        </div>
+        
+        <div class="color-code-container">
+          <span class="color-picker-label">Or Type Color Code:</span>
+          <input type="text" id="color-code-input" placeholder="#FF5733, rgb(255,0,0), blue" value="#4a6cf7">
+        </div>
+      </div>
+
+      <div class="board-container">
+        <h2 class="section-title"><i class="fas fa-th-large"></i> Your Mood Board</h2>
+        <div id="board"></div>
+      </div>
+      
+      <div class="save-board-container">
+        <button class="btn save-board-btn" id="save-board">
+          <i class="fas fa-download"></i> Save Mood Board
+        </button>
+      </div>
+    </div>
+
+    <!-- Кнопка возврата на главную страницу -->
+    <div class="home-btn-container">
+      <a href="mainpage.html" class="home-btn">
+        <i class="fas fa-home"></i> Return to Home Page
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>HarmonyHouse Studio | Design your perfect living space</p>
+      <p style="margin-top: 10px; font-size: 0.9rem;">All questions and feedback please send on this email: 13eseniyan@sis.gl</p>
+    </div>
+    
+    <div class="toast" id="toast">Mood board saved successfully!</div>
+  </div>
+
+  <!-- html2canvas for saving the board as an image -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    // JavaScript functionality
+    const board = document.getElementById('board');
+    let zIndexCounter = 1;
+    let activeItem = null;
+
+    // Helper: Validate color input
+    function isValidColor(color) {
+      const style = new Option().style; 
+      style.color = color;
+      return style.color !== '';
+    }
+
+    // Helper: Make an element draggable within the board
+    function makeDraggable(el) {
+      let offsetX, offsetY, isDragging = false;
+
+      el.addEventListener('mousedown', function(e) {
+        if (e.target.classList.contains('remove-btn')) return;
+        
+        // Deselect previous item
+        if (activeItem && activeItem !== el) {
+          activeItem.classList.remove('selected');
+        }
+        
+        // Select current item
+        isDragging = true;
+        el.classList.add('selected');
+        activeItem = el;
+        
+        offsetX = e.clientX - el.offsetLeft;
+        offsetY = e.clientY - el.offsetTop;
+        el.style.zIndex = ++zIndexCounter;
+        
+        // Bring to front
+        board.appendChild(el);
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        let x = e.clientX - offsetX;
+        let y = e.clientY - offsetY;
+        
+        // Keep inside board
+        x = Math.max(10, Math.min(x, board.offsetWidth - el.offsetWidth - 10));
+        y = Math.max(10, Math.min(y, board.offsetHeight - el.offsetHeight - 10));
+        
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+      });
+
+      document.addEventListener('mouseup', function() {
+        isDragging = false;
+      });
+      
+      // Deselect when clicking outside
+      document.addEventListener('mousedown', function(e) {
+        if (!el.contains(e.target)) {
+          el.classList.remove('selected');
+        }
+      });
+    }
+
+    // Helper: Add remove button to items
+    function addRemoveButton(item) {
+      const btn = document.createElement('button');
+      btn.innerHTML = '×';
+      btn.className = 'remove-btn';
+      btn.title = 'Remove item';
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        item.style.opacity = '0';
+        item.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+          item.remove();
+          if (activeItem === item) activeItem = null;
+        }, 200);
+      };
+      item.appendChild(btn);
+    }
+
+    // Add image(s)
+    document.getElementById('img-upload').addEventListener('change', function(e) {
+      Array.from(e.target.files).forEach(file => {
+        // Check if it's an image
+        if (!file.type.match('image.*')) {
+          alert('Please select image files only');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const item = document.createElement('div');
+          item.className = 'item';
+          item.style.left = Math.random() * (board.offsetWidth - 220) + 'px';
+          item.style.top = Math.random() * (board.offsetHeight - 220) + 'px';
+          item.style.zIndex = ++zIndexCounter;
+          
+          const img = document.createElement('img');
+          img.src = evt.target.result;
+          img.alt = 'Mood board image';
+          img.style.width = '200px';
+          img.style.height = 'auto';
+          
+          item.appendChild(img);
+          addRemoveButton(item);
+          board.appendChild(item);
+          makeDraggable(item);
+          
+          // Animation on add
+          item.style.opacity = '0';
+          item.style.transform = 'scale(0.8)';
+          setTimeout(() => {
+            item.style.transition = 'opacity 0.3s, transform 0.3s';
+            item.style.opacity = '1';
+            item.style.transform = 'scale(1)';
+          }, 10);
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+
+    // Add text box
+    document.getElementById('add-text').onclick = function() {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.style.left = Math.random() * (board.offsetWidth - 150) + 'px';
+      item.style.top = Math.random() * (board.offsetHeight - 100) + 'px';
+      item.style.zIndex = ++zIndexCounter;
+      
+      const textBox = document.createElement('div');
+      textBox.className = 'text-box';
+      textBox.contentEditable = true;
+      textBox.setAttribute('data-placeholder', 'Edit this text');
+      textBox.innerText = 'Edit this text';
+      
+      // Prevent the text box from being deleted when text is deleted
+      textBox.addEventListener('keydown', function(e) {
+        // Prevent Delete/Backspace from triggering global delete when inside text box
+        e.stopPropagation();
+        
+        // If text box is empty and user presses Backspace/Delete, prevent default
+        // but don't let it bubble up to the global handler
+        if ((e.key === 'Delete' || e.key === 'Backspace') && 
+            textBox.textContent.trim() === '') {
+          e.preventDefault();
+        }
+      });
+      
+      // Also stop propagation for other keys that might trigger delete
+      textBox.addEventListener('keyup', function(e) {
+        e.stopPropagation();
+      });
+      
+      item.appendChild(textBox);
+      addRemoveButton(item);
+      board.appendChild(item);
+      makeDraggable(item);
+      
+      // Animation on add
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        item.style.transition = 'opacity 0.3s, transform 0.3s';
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+        textBox.focus();
+        
+        // Select all text for easy editing
+        const range = document.createRange();
+        range.selectNodeContents(textBox);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }, 10);
+    };
+
+    // Add color swatch from color picker
+    document.getElementById('add-color').onclick = function() {
+      const color = document.getElementById('color-picker').value;
+      addColorToBoard(color);
+    };
+
+    // Helper function to add color from input
+    function addColorFromInput(colorInput) {
+      if (!isValidColor(colorInput)) {
+        alert('Invalid color code. Please enter a valid color (hex, RGB, or color name).');
+        return;
+      }
+      
+      addColorToBoard(colorInput);
+    }
+
+    // Helper function to add color swatch to board
+    function addColorToBoard(color) {
+      const item = document.createElement('div');
+      item.className = 'item';
+      item.style.left = Math.random() * (board.offsetWidth - 90) + 'px';
+      item.style.top = Math.random() * (board.offsetHeight - 90) + 'px';
+      item.style.zIndex = ++zIndexCounter;
+      
+      const swatch = document.createElement('div');
+      swatch.className = 'color-swatch';
+      swatch.style.background = color;
+      
+      // Add hex code as tooltip
+      swatch.title = color;
+      
+      item.appendChild(swatch);
+      addRemoveButton(item);
+      board.appendChild(item);
+      makeDraggable(item);
+      
+      // Animation on add
+      item.style.opacity = '0';
+      item.style.transform = 'scale(0)';
+      setTimeout(() => {
+        item.style.transition = 'opacity 0.3s, transform 0.3s';
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+      }, 10);
+    }
+
+    // Allow pressing Enter in color code input
+    document.getElementById('color-code-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addColorFromInput(this.value.trim());
+      }
+    });
+
+    // Update color picker when valid hex color is typed
+    document.getElementById('color-code-input').addEventListener('input', function() {
+      const color = this.value.trim();
+      if (color.startsWith('#') && (color.length === 4 || color.length === 7)) {
+        document.getElementById('color-picker').value = color;
+      }
+    });
+
+    // Update color code input when color picker changes
+    document.getElementById('color-picker').addEventListener('input', function() {
+      document.getElementById('color-code-input').value = this.value;
+    });
+
+    // Save board as image
+    document.getElementById('save-board').onclick = function() {
+      const saveBtn = this;
+      const originalText = saveBtn.innerHTML;
+      
+      // Show saving state
+      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+      saveBtn.disabled = true;
+      
+      // Temporarily hide all remove buttons before capturing
+      const removeButtons = board.querySelectorAll('.remove-btn');
+      removeButtons.forEach(btn => {
+        btn.style.opacity = '0';
+        btn.style.visibility = 'hidden';
+      });
+      
+      html2canvas(board, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'mood-board-' + new Date().toISOString().slice(0,10) + '.png';
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        
+        // Restore button
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
+        
+        // Show success message
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Mood board saved successfully!';
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }).catch(error => {
+        console.error('Error saving board:', error);
+        alert('There was an error saving your mood board. Please try again.');
+        
+        // Restore button on error
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
+      }).finally(() => {
+        // Make sure remove buttons are visible again for UI
+        // They will appear on hover due to CSS
+      });
+    };
+
+    // Trigger file upload when button is clicked
+    document.getElementById('img-upload-btn').onclick = function() {
+      document.getElementById('img-upload').click();
+    };
+    
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      // Delete key removes selected item - but only if not editing text
+      if ((e.key === 'Delete' || e.key === 'Backspace') && activeItem) {
+        // Check if the active element is a text box inside the activeItem
+        const textBox = activeItem.querySelector('.text-box');
+        const isEditingText = textBox && 
+                             (document.activeElement === textBox || 
+                              textBox.contains(document.activeElement));
+        
+        // If user is editing text, don't delete the item
+        if (isEditingText) {
+          return;
+        }
+        
+        if (confirm('Remove selected item?')) {
+          activeItem.remove();
+          activeItem = null;
+        }
+      }
+      
+      // Escape key deselects
+      if (e.key === 'Escape' && activeItem) {
+        activeItem.classList.remove('selected');
+        activeItem = null;
+      }
+    });
+  </script>
+</body>
+</html>
